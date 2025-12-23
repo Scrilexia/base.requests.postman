@@ -1,0 +1,252 @@
+{
+  "info": {
+    "_postman_id": "0d300be2-8d2f-4951-9d7b-b2b8c54f9f94",
+    "name": "Judilibre",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Decision",
+      "id": "927a6ad1-b926-49d8-ac78-349d03065770",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{judilibre_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.piste.gouv.fr/cassation/judilibre/v1.0/decision?id=692fe0630437ac0245b8328f&resolve_references=true",
+          "protocol": "https",
+          "host": [
+            "api",
+            "piste",
+            "gouv",
+            "fr"
+          ],
+          "path": [
+            "cassation",
+            "judilibre",
+            "v1.0",
+            "decision"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "692fe0630437ac0245b8328f"
+            },
+            {
+              "key": "resolve_references",
+              "value": "true"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Authentication",
+      "id": "b1993d5d-229d-4e47-9d3a-80d30b62701c",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "client_credentials",
+              "type": "text"
+            },
+            {
+              "key": "client_id",
+              "value": "23e918a8-b4fa-4039-8c8a-3c2d00a6b653",
+              "type": "text"
+            },
+            {
+              "key": "client_secret",
+              "value": "7225ef1f-d8c7-4c9f-aa06-30a052ce6ebf",
+              "type": "text"
+            },
+            {
+              "key": "scope",
+              "value": "openid",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://oauth.piste.gouv.fr/api/oauth/token",
+          "protocol": "https",
+          "host": [
+            "oauth",
+            "piste",
+            "gouv",
+            "fr"
+          ],
+          "path": [
+            "api",
+            "oauth",
+            "token"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Decisions",
+      "id": "d1351f90-b318-49dc-92bb-b71b6d423994",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{judilibre_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.piste.gouv.fr/cassation/judilibre/v1.0/export?jurisdiction=ca&batch=0&batch_size=1000&date_end=2025-12-06&resolve_references=true",
+          "protocol": "https",
+          "host": [
+            "api",
+            "piste",
+            "gouv",
+            "fr"
+          ],
+          "path": [
+            "cassation",
+            "judilibre",
+            "v1.0",
+            "export"
+          ],
+          "query": [
+            {
+              "key": "jurisdiction",
+              "value": "ca"
+            },
+            {
+              "key": "batch",
+              "value": "0"
+            },
+            {
+              "key": "batch_size",
+              "value": "1000"
+            },
+            {
+              "key": "date_end",
+              "value": "2025-12-06"
+            },
+            {
+              "key": "resolve_references",
+              "value": "true"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "search by words",
+      "id": "c8240d0e-1487-455e-9017-48b7d64fd3a3",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{judilibre_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.piste.gouv.fr/cassation/judilibre/v1.0/search?query=responsabilité délictuelle dépot garantie&operator=exact",
+          "protocol": "https",
+          "host": [
+            "api",
+            "piste",
+            "gouv",
+            "fr"
+          ],
+          "path": [
+            "cassation",
+            "judilibre",
+            "v1.0",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "query",
+              "value": "responsabilité délictuelle dépot garantie"
+            },
+            {
+              "key": "operator",
+              "value": "exact"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "taxonomy",
+      "id": "11e1515b-c4f9-41c0-ba6f-2008350687a3",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.piste.gouv.fr/cassation/judilibre/v1.0/taxonomy?id=chamber&context_value=cc",
+          "protocol": "https",
+          "host": [
+            "api",
+            "piste",
+            "gouv",
+            "fr"
+          ],
+          "path": [
+            "cassation",
+            "judilibre",
+            "v1.0",
+            "taxonomy"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "chamber"
+            },
+            {
+              "key": "context_value",
+              "value": "cc"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

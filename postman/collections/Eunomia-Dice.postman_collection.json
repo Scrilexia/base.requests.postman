@@ -1,0 +1,1363 @@
+{
+  "info": {
+    "_postman_id": "2c1e2ae3-e550-4ee1-9239-223bb5ab0451",
+    "name": "Eunomia-Dice",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Add articles",
+      "id": "5e3a4fa1-d5e7-410a-8110-9972100341c9",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Code de la construction et de l'habitation\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{legiFranceEunomia}}/api/articles",
+          "host": [
+            "{{legiFranceEunomia}}"
+          ],
+          "path": [
+            "api",
+            "articles"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add Decisions",
+      "id": "38857de2-816b-4d19-8bf5-acca18c05ff8",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"jurisdiction\": \"tj\",\r\n    \"end_date\": \"2025-09-02\",\r\n    \"id\": \"postman\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{legiFranceEunomia}}/api/decisions/import",
+          "host": [
+            "{{legiFranceEunomia}}"
+          ],
+          "path": [
+            "api",
+            "decisions",
+            "import"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add laws",
+      "id": "afae7655-6839-4619-bc45-733c60d27d4b",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{legiFranceEunomia}}/api/laws",
+          "host": [
+            "{{legiFranceEunomia}}"
+          ],
+          "path": [
+            "api",
+            "laws"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "f7b21e2e-cdd7-4fbe-8219-2f8e9af8aee8",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Get Decisions",
+      "id": "4c103144-f326-4582-aac3-b078868787a1",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"text\": \"Les consorts BERTHIER invoquent l'article 22 de la loi n°89-462 du 6 juillet 1989, qui stipule que le dépôt de garantie doit être restitué dans un délai maximal d'un mois après la remise des clés. Ils demandent la condamnation solidaire de BCS Immobilier et M. RICHARD à leur payer 7289,60 euros, incluant les pénalités pour retard.\\nBCS Immobilier et M. RICHARD soutiennent que l'action est prescrite en vertu de l'article 7-1 de la loi n°89-462 du 6 juillet 1989, qui prévoit une prescription de trois ans à compter de la connaissance des faits. Ils demandent également la déclaration d'irrecevabilité des demandes contre BCS Immobilier en tant que mandataire.\\nLes consorts BERTHIER argumentent que la prescription court à partir du moment où ils ont eu connaissance des faits. Ils invoquent également l'article 1991 du Code civil pour engager la responsabilité délictuelle de BCS Immobilier en raison de la faute dans l'exécution de son mandat.\\nLes consorts BERTHIER demandent la condamnation solidaire de BCS Immobilier et M. RICHARD à leur payer 7289,60 euros ainsi que des dommages et intérêts pour frais exposés (article 700 du Code de procédure civile). Ils contestent également les retenues opérées sur le dépôt de garantie, affirmant qu'elles ne sont pas justifiées.\\n\\nArticles de Loi et Codes\\nArticle 22 de la loi n°89-462 du 6 juillet 1989\\n\\nArticle 7-1 de la loi n°89-462 du 6 juillet 1989\\n\\nArticle 1991 du Code civil\\n\\nArticle 1240 du Code civil\\n\\nArticle 700 du Code de procédure civile\",\r\n    \"zone\": \"motivations\",\r\n    \"numberOfResults\": 20\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{legiFranceEunomia}}/api/decisions/search",
+          "host": [
+            "{{legiFranceEunomia}}"
+          ],
+          "path": [
+            "api",
+            "decisions",
+            "search"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "add articles to sql database",
+      "id": "654753e5-929d-4126-9c51-2c21f1f880c6",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"codes\": [\"Code des assurances\", \"Code civil\", \"Code de procédure civile\", \"Code de commerce\", \"Code de la consommation\", \"Code des procédures civiles d'exécution\", \"Code de la santé publique\", \"Code du travail\"]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://app0.scrilexia.ai:4310/api/articles/sql",
+          "protocol": "https",
+          "host": [
+            "app0",
+            "scrilexia",
+            "ai"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "articles",
+            "sql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "add articles to sql database local",
+      "id": "9c961ecf-b078-4272-8e6f-103209c3b927",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"codes\": [\"Code civil\", \"Code de procédure civile\"]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4310/api/articles/sql",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "articles",
+            "sql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "add articles to Qdrant",
+      "id": "0582ea2c-9af0-4438-9fe5-70900997f259",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"codes\": [\"Code civil\"]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://app0.scrilexia.ai:4310/api/articles/vector",
+          "protocol": "https",
+          "host": [
+            "app0",
+            "scrilexia",
+            "ai"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "articles",
+            "vector"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "add articles to Qdrant local",
+      "id": "3367cad1-89dd-484a-8d0a-b184a500da31",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"codes\": [\"Code civil\"]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4310/api/articles/vector",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "articles",
+            "vector"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "reset articles from sql database",
+      "id": "c13a025f-b3a3-438b-b219-ecb425bdfbc9",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://app0.scrilexia.ai:4310/api/articles/sql/reset",
+          "protocol": "https",
+          "host": [
+            "app0",
+            "scrilexia",
+            "ai"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "articles",
+            "sql",
+            "reset"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "reset articles from sql database local",
+      "id": "a1004885-7826-4e1b-bbd2-880bdcbac60c",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4310/api/articles/sql/reset",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "articles",
+            "sql",
+            "reset"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "reset articles from Qdrant",
+      "id": "113f8333-7c4b-45b9-bd47-3f1d790a0979",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://app0.scrilexia.ai:4310/api/articles/vector/reset",
+          "protocol": "https",
+          "host": [
+            "app0",
+            "scrilexia",
+            "ai"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "articles",
+            "vector",
+            "reset"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "reset articles from Qdrant local",
+      "id": "a7589359-9098-463e-87c5-dd07574de9fd",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4310/api/articles/vector/reset",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "articles",
+            "vector",
+            "reset"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "add articles abort",
+      "id": "90883e0b-eae1-4d47-b209-976e3be7ad6a",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://app0.scrilexia.ai:4310/api/articles/abort",
+          "protocol": "https",
+          "host": [
+            "app0",
+            "scrilexia",
+            "ai"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "articles",
+            "abort"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "add articles abort local",
+      "id": "cbbd7888-f3a8-4f94-8b61-fc405acfcfce",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4310/api/articles/abort",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "articles",
+            "abort"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "build jsonl file from articles",
+      "id": "6f9ffad0-2a17-4131-9841-ca640f28fa4b",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"codes\": [\"Code des assurances\"]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://app0.scrilexia.ai:4310/api/articles/train",
+          "protocol": "https",
+          "host": [
+            "app0",
+            "scrilexia",
+            "ai"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "articles",
+            "train"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "build jsonl file from articles local",
+      "id": "f0a0551f-c6ca-43ea-81e0-b15b2c049acc",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{judilibre_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"codes\": [\"Code civil\"]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4310/api/articles/train",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "articles",
+            "train"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "add laws to sql database",
+      "id": "6e997d83-1423-47fc-bf73-4fcd44edab30",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://app0.scrilexia.ai:4310/api/laws/sql",
+          "protocol": "https",
+          "host": [
+            "app0",
+            "scrilexia",
+            "ai"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "laws",
+            "sql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "add laws to sql database local",
+      "id": "4016bd21-81ba-4e29-8328-15f3124055dd",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4310/api/laws/sql",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "laws",
+            "sql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "add laws to Qdrant",
+      "id": "9fc4897f-68ef-415e-909d-7206d27409f5",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://app0.scrilexia.ai:4310/api/laws/sql",
+          "protocol": "https",
+          "host": [
+            "app0",
+            "scrilexia",
+            "ai"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "laws",
+            "sql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "add laws to Qdrant local",
+      "id": "6a8ab134-b7b5-4d48-88ae-23133c98c548",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4310/api/laws/sql",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "laws",
+            "sql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "add laws abort",
+      "id": "ca465a09-8d1b-4fb1-9ec7-966792055f13",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://app0.scrilexia.ai:4310/api/laws/abort",
+          "protocol": "https",
+          "host": [
+            "app0",
+            "scrilexia",
+            "ai"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "laws",
+            "abort"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "build jsonl file from articles and laws",
+      "id": "7ff13d49-a8d1-4da0-ad45-3980bfb502df",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://app0.scrilexia.ai:4310/api/laws/train",
+          "protocol": "https",
+          "host": [
+            "app0",
+            "scrilexia",
+            "ai"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "laws",
+            "train"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "build jsonl file from articles and laws local",
+      "id": "e7865e77-c653-4594-bfdf-3499cd1d2ca7",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4310/api/laws/train",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "laws",
+            "train"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add decisions to Qdrant",
+      "id": "6ea8bb69-e708-4778-a340-f4fa6555ac73",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"jurisdiction\": \"cc\",\r\n    \"start_index\": 0\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://app0.scrilexia.ai:4310/api/decisions/vector",
+          "protocol": "https",
+          "host": [
+            "app0",
+            "scrilexia",
+            "ai"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "decisions",
+            "vector"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add decisions to Qdrant local",
+      "id": "9a3a912c-6c03-4951-ba21-79a30ba4877f",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"jurisdiction\": \"cc\",\r\n    \"end_date\": \"2025-12-10\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4310/api/decisions/vector",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "decisions",
+            "vector"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add decisions into sql database",
+      "id": "af0cccc9-1f63-4a2e-a38c-0a74c855507f",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"jurisdiction\": \"ca\",\r\n    \"end_date\": \"2025-12-10\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://app0.scrilexia.ai:4310/api/decisions/sql",
+          "protocol": "https",
+          "host": [
+            "app0",
+            "scrilexia",
+            "ai"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "decisions",
+            "sql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add decisions into sql database local",
+      "id": "bd8995ee-7ffb-4d28-8a4f-304338b0451a",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"jurisdiction\": \"ca\",\r\n    \"end_date\": \"2025-12-10\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4310/api/decisions/sql",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "decisions",
+            "sql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "reset decisions from Qdrant",
+      "id": "de69a744-4578-4f3c-b67b-f17c72032e13",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"jurisdiction\": \"cc\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://app0.scrilexia.ai:4310/api/decisions/vector/reset",
+          "protocol": "https",
+          "host": [
+            "app0",
+            "scrilexia",
+            "ai"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "decisions",
+            "vector",
+            "reset"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "reset decisions from Qdrant local",
+      "id": "377aa712-d5f4-473d-aa2f-ac42d53d6177",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"jurisdiction\": \"cc\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4310/api/decisions/reset",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "decisions",
+            "reset"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "reset decisions from sql database",
+      "id": "385d91ad-558e-447e-8eff-a4ff6fab5504",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"jurisdiction\": \"ca\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://app0.scrilexia.ai:4310/api/decisions/sql/reset",
+          "protocol": "https",
+          "host": [
+            "app0",
+            "scrilexia",
+            "ai"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "decisions",
+            "sql",
+            "reset"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "reset decisions from sql database local",
+      "id": "cacf6a48-0f24-4c96-b61d-7cdbed73b546",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"jurisdiction\": \"cc\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4310/api/decisions/sql/reset",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "decisions",
+            "sql",
+            "reset"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add decisions abort",
+      "id": "df16ba12-cf12-4a86-b212-85fd833dbdc3",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://app0.scrilexia.ai:4310/api/decisions/abort",
+          "protocol": "https",
+          "host": [
+            "app0",
+            "scrilexia",
+            "ai"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "decisions",
+            "abort"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add decisions abort local",
+      "id": "319c9cd6-71ff-4297-b6a4-a53dfaceb6bc",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{scrilexia_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4310/api/decisions/abort",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4310",
+          "path": [
+            "api",
+            "decisions",
+            "abort"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "id": "dee4f223-0f02-4ff5-ba38-4d6173860025",
+      "key": "legiFranceEunomia",
+      "value": "http://192.168.1.200:3312",
+      "type": "default"
+    },
+    {
+      "id": "1298d016-9636-4c61-b97b-ce65d68c167d",
+      "key": "scrilexia_token",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}

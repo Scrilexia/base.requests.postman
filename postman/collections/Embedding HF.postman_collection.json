@@ -1,0 +1,54 @@
+{
+  "info": {
+    "_postman_id": "efdde7b1-4bd3-4841-8889-b02b9d8fc4e7",
+    "name": "Embedding HF",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "New Request",
+      "id": "5bd1a6a1-5bdd-4739-995d-e10f731ee978",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{hf_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"input\": \"query: Today is a sunny day and I will get some ice cream.\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://router.huggingface.co/hf-inference/models/OrdalieTech/Solon-embeddings-large-0.1/pipeline/feature-extraction",
+          "protocol": "https",
+          "host": [
+            "router",
+            "huggingface",
+            "co"
+          ],
+          "path": [
+            "hf-inference",
+            "models",
+            "OrdalieTech",
+            "Solon-embeddings-large-0.1",
+            "pipeline",
+            "feature-extraction"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

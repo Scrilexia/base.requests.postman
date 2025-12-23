@@ -1,0 +1,461 @@
+{
+  "info": {
+    "_postman_id": "e084b5fa-12cc-4d9e-b312-5b0f8d30086f",
+    "name": "LegiFrance",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Enumerate laws",
+      "id": "f4b9ec9f-5596-4aed-a68d-514e8ec2dbf5",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{legifrance_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"sort\": \"PUBLICATION_DATE_DESC\",\r\n    \"pageSize\": 10000,\r\n    \"states\": [\"VIGUEUR\"],\r\n    \"natures\": [\"LOI\"],\r\n    \"pageNumber\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.piste.gouv.fr/dila/legifrance/lf-engine-app/list/loda",
+          "protocol": "https",
+          "host": [
+            "api",
+            "piste",
+            "gouv",
+            "fr"
+          ],
+          "path": [
+            "dila",
+            "legifrance",
+            "lf-engine-app",
+            "list",
+            "loda"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Authentication",
+      "id": "7cd50b9d-bbd9-4728-8b2f-766dc224aeda",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "client_credentials",
+              "type": "text"
+            },
+            {
+              "key": "client_id",
+              "value": "ff0791f8-64e7-4212-afec-3192a943b208",
+              "type": "text"
+            },
+            {
+              "key": "client_secret",
+              "value": "ef6b63e6-147a-4b2b-ac5a-a2b3b821d672",
+              "type": "text"
+            },
+            {
+              "key": "scope",
+              "value": "openid",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://oauth.piste.gouv.fr/api/oauth/token",
+          "protocol": "https",
+          "host": [
+            "oauth",
+            "piste",
+            "gouv",
+            "fr"
+          ],
+          "path": [
+            "api",
+            "oauth",
+            "token"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Law info",
+      "id": "76e18568-c0c1-4029-b734-eab6774d81a9",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{legifrance_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"id\": \"LEGIARTI000006307920\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.piste.gouv.fr/dila/legifrance/lf-engine-app/consult/getarticle",
+          "protocol": "https",
+          "host": [
+            "api",
+            "piste",
+            "gouv",
+            "fr"
+          ],
+          "path": [
+            "dila",
+            "legifrance",
+            "lf-engine-app",
+            "consult",
+            "getarticle"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Juri Text",
+      "id": "fe2430e3-787c-4d5c-8741-38d0d9c21926",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"textId\": \"JURITEXT000036803291\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.piste.gouv.fr/dila/legifrance/lf-engine-app/consult/juri",
+          "protocol": "https",
+          "host": [
+            "api",
+            "piste",
+            "gouv",
+            "fr"
+          ],
+          "path": [
+            "dila",
+            "legifrance",
+            "lf-engine-app",
+            "consult",
+            "juri"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Jorf",
+      "id": "bcac32f3-a8ee-4806-98e9-4c56b483a0ac",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{legifrance_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://api.piste.gouv.fr/dila/legifrance/lf-engine-app/consult/loda",
+          "protocol": "https",
+          "host": [
+            "api",
+            "piste",
+            "gouv",
+            "fr"
+          ],
+          "path": [
+            "dila",
+            "legifrance",
+            "lf-engine-app",
+            "consult",
+            "loda"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Text",
+      "id": "1ec7fb0d-0b56-48e3-b893-807b088718cf",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{legifrance_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"textId\": \"JORFARTI000030649920\",\r\n    \"date\": \r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.piste.gouv.fr/dila/legifrance/lf-engine-app/consult/lawDecree",
+          "protocol": "https",
+          "host": [
+            "api",
+            "piste",
+            "gouv",
+            "fr"
+          ],
+          "path": [
+            "dila",
+            "legifrance",
+            "lf-engine-app",
+            "consult",
+            "lawDecree"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "200531bd-7ef3-45f2-9ab9-086a83755ced",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "6a0f489c-b460-45bb-bab0-46d5172d38a2",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "code search",
+      "id": "d9480d87-d58f-4984-a32c-e60328217ab4",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{legifrance_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"fond\": \"CODE_ETAT\",\r\n    \"recherche\": {\r\n        \"champs\": [{\r\n                \"typeChamp\": \"ARTICLE\",\r\n                \"criteres\": [{\r\n                        \"typeRecherche\": \"UN_DES_MOTS\",\r\n                        \"valeur\": \"responsabilité délictuelle\",\r\n                        \"operateur\": \"ET\"\r\n                    }\r\n                ],\r\n                \"operateur\": \"ET\"\r\n            }\r\n        ],\r\n        \"filtres\": [],\r\n        \"pageNumber\": 1,\r\n        \"pageSize\": 50,\r\n        \"operateur\": \"ET\",\r\n        \"sort\": \"PERTINENCE\",\r\n        \"typePagination\": \"DEFAUT\"\r\n    }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.piste.gouv.fr/dila/legifrance/lf-engine-app/search",
+          "protocol": "https",
+          "host": [
+            "api",
+            "piste",
+            "gouv",
+            "fr"
+          ],
+          "path": [
+            "dila",
+            "legifrance",
+            "lf-engine-app",
+            "search"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Rechercher jurisprudence cassation",
+      "id": "32e23b89-c67d-43d4-93f3-672129c63f72",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{legifrance_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"fond\": \"JURI\",\r\n    \"recherche\": {\r\n        \"champs\": [{\r\n                \"criteres\": [{\r\n                        \"operateur\": \"ET\",\r\n                        \"proximite\": 2,\r\n                        \"typeRecherche\": \"UN_DES_MOTS\",\r\n                        \"valeur\": \"responsabilité délictuelle\"\r\n                    }\r\n                ],\r\n                \"operateur\": \"ET\",\r\n                \"typeChamp\": \"ALL\"\r\n            }\r\n        ],\r\n        \"filtres\": [{\r\n                \"facette\": \"DATE_DECISION\",\r\n                \"dates\": {\r\n                    \"start\": \"1901-01-01\",\r\n                    \"end\": \"2025-01-31\"\r\n                }\r\n            }\r\n        ],\r\n        \"fromAdvancedRecherche\": false,\r\n        \"operateur\": \"ET\",\r\n        \"pageNumber\": 1,\r\n        \"pageSize\": 10,\r\n        \"secondSort\": \"DATE_DESC\",\r\n        \"sort\": \"PERTINENCE\",\r\n        \"typePagination\": \"DEFAUT\"\r\n    }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.piste.gouv.fr/dila/legifrance/lf-engine-app/search",
+          "protocol": "https",
+          "host": [
+            "api",
+            "piste",
+            "gouv",
+            "fr"
+          ],
+          "path": [
+            "dila",
+            "legifrance",
+            "lf-engine-app",
+            "search"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "search law",
+      "id": "38f26c0e-793e-4495-8e38-e98b64678e2a",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{legifrance_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"recherche\": {\r\n        \"champs\": [\r\n            {\r\n\t\t\t\t\"typeChamp\": \"NUM\",\r\n\t\t\t\t\"criteres\": [\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\t\"typeRecherche\": \"EXACTE\",\r\n\t\t\t\t\t\t\"valeur\": \"89-462\",\r\n\t\t\t\t\t\t\"operateur\": \"ET\"\r\n\t\t\t\t\t}\r\n\t\t\t\t],\r\n\t\t\t\t\"operateur\": \"ET\"\r\n\t\t\t},\r\n        {\r\n\t\t\t\t\"typeChamp\": \"NUM_ARTICLE\",\r\n\t\t\t\t\"criteres\": [\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\t\"typeRecherche\": \"EXACTE\",\r\n\t\t\t\t\t\t\"valeur\": \"22\",\r\n\t\t\t\t\t\t\"operateur\": \"ET\"\r\n\t\t\t\t\t}\r\n\t\t\t\t],\r\n\t\t\t\t\"operateur\": \"ET\"\r\n\r\n        }\r\n        ],\r\n       \"filtres\": [\r\n            {\r\n                \"facette\": \"DATE_VERSION\",\r\n                \"singleDate\": 1514802418000\r\n            }\r\n        ],\r\n        \"pageNumber\": 1,\r\n        \"pageSize\": 100,\r\n        \"operateur\": \"ET\",\r\n    \"sort\": \"PERTINENCE\",\r\n        \"typePagination\": \"DEFAUT\"\r\n    },\r\n   \"fond\": \"LODA_DATE\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.piste.gouv.fr/dila/legifrance/lf-engine-app/search",
+          "protocol": "https",
+          "host": [
+            "api",
+            "piste",
+            "gouv",
+            "fr"
+          ],
+          "path": [
+            "dila",
+            "legifrance",
+            "lf-engine-app",
+            "search"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get decision",
+      "id": "eb085bbd-4395-4ad7-814c-940afceb1466",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{legifrance_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"fond\": \"JURI\",\r\n  \"recherche\": {\r\n    \"champs\": [\r\n      {\r\n        \"typeChamp\": \"NUM_AFFAIRE\",\r\n        \"criteres\": [\r\n          {\r\n            \"typeRecherche\": \"EXACTE\",\r\n            \"valeur\": \"23/01395\",\r\n            \"operateur\": \"ET\"\r\n          }\r\n        ],\r\n        \"operateur\": \"ET\"\r\n      }\r\n    ],\r\n    \"fromAdvancedRecherche\": false,\r\n    \"operateur\": \"ET\",\r\n    \"pageNumber\": 1,\r\n    \"pageSize\": 1,\r\n    \"secondSort\": \"ID\",\r\n    \"sort\": \"DATE_DESC\",\r\n    \"typePagination\": \"DEFAUT\"\r\n  }\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.piste.gouv.fr/dila/legifrance/lf-engine-app/search",
+          "protocol": "https",
+          "host": [
+            "api",
+            "piste",
+            "gouv",
+            "fr"
+          ],
+          "path": [
+            "dila",
+            "legifrance",
+            "lf-engine-app",
+            "search"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
