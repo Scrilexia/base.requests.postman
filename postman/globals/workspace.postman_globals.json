@@ -1,7 +1,30 @@
 {
   "id": "ccf7f6e0-0198-4fa8-9259-7b770ae22380",
   "name": "Globals",
-  "values": [],
+  "values": [
+    {
+      "key": "legifrance_token",
+      "value": "",
+      "enabled": true,
+      "type": "default",
+      "description": ""
+    },
+    {
+      "key": "judilibre_token",
+      "value": "",
+      "enabled": true,
+      "type": "default",
+      "description": ""
+    },
+    {
+      "key": "judilibre",
+      "value": "",
+      "enabled": true,
+      "type": "default",
+      "description": ""
+    }
+  ],
   "_postman_variable_scope": "globals",
-  "_postman_exported_at": "2025-12-23T08:28:24.611Z"
+  "_postman_exported_at": "2026-01-14T09:14:47.388Z",
+  "_postman_exported_using": "Postman/11.0.0"
 }
